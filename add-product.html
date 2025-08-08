@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>إضافة منتج جديد | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background-color: #F5F7FA; display: flex; direction: rtl; }
+    .sidebar { width: 220px; background-color: #fff; min-height: 100vh; padding: 30px 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.05); }
+    .sidebar h2 { font-size: 22px; margin-bottom: 30px; color: #4F46E5; }
+    .sidebar a { display: block; margin-bottom: 20px; color: #1F2937; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .sidebar a:hover { color: #4F46E5; }
+    .main { flex: 1; padding: 30px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .navbar h1 { font-size: 24px; color: #1F2937; }
+    .form-container { background-color: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); max-width: 500px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 5px; color: #4F46E5; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; }
+    .btn-submit { background-color: #4F46E5; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    .btn-submit:hover { background-color: #4338CA; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="navbar">
+      <h1>إضافة منتج جديد</h1>
+    </div>
+
+    <div class="form-container">
+      <form id="product-form">
+        <div class="form-group">
+          <label>اسم المنتج</label>
+          <input type="text" name="product_name" placeholder="أدخل اسم المنتج" required>
+        </div>
+        <div class="form-group">
+          <label>الكمية (لتر)</label>
+          <input type="number" name="quantity" placeholder="أدخل الكمية المنتجة" required>
+        </div>
+        <div class="form-group">
+          <label>الحالة</label>
+          <select name="status" required>
+            <option value="">اختر الحالة</option>
+            <option value="جاري الإنتاج">جاري الإنتاج</option>
+            <option value="مكتمل">مكتمل</option>
+            <option value="قيد التعبئة">قيد التعبئة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>التاريخ</label>
+          <input type="date" name="date" required>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ المنتج</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("product-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const product = {
+        name: document.querySelector("[name='product_name']").value,
+        quantity: document.querySelector("[name='quantity']").value,
+        status: document.querySelector("[name='status']").value,
+        date: document.querySelector("[name='date']").value
+      };
+
+      let products = JSON.parse(localStorage.getItem("products")) || [];
+      products.push(product);
+      localStorage.setItem("products", JSON.stringify(products));
+
+      window.location.href = "production.html";
+    });
+  </script>
+
+</body>
+</html>

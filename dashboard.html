@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة التحكم | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #F5F7FA;
+      display: flex;
+      direction: rtl;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background-color: #ffffff;
+      min-height: 100vh;
+      padding: 30px 20px;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 30px;
+      color: #4F46E5;
+    }
+
+    .sidebar a {
+      display: block;
+      margin-bottom: 20px;
+      color: #1F2937;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      color: #4F46E5;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      padding: 30px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .navbar h1 {
+      font-size: 24px;
+      color: #1F2937;
+    }
+
+    .navbar .ai-label {
+      background-color: #4F46E5;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: #4F46E5;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 24px;
+      color: #1F2937;
+      font-weight: bold;
+    }
+
+    /* Chart */
+    .chart-container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 40px;
+    }
+
+    /* AI Box */
+    .ai-box {
+      background-color: #E0F2FE;
+      padding: 20px;
+      border-right: 6px solid #4F46E5;
+      border-radius: 10px;
+      color: #1F2937;
+    }
+
+    .ai-box h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .ai-box p {
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="#">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="navbar">
+      <h1>لوحة التحكم</h1>
+      <div class="ai-label">⚙️ مدعوم بالذكاء الاصطناعي</div>
+    </div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>الإنتاج اليومي</h3>
+        <p>1200 لتر</p>
+      </div>
+      <div class="card">
+        <h3>جودة اللبن</h3>
+        <p>97%</p>
+      </div>
+      <div class="card">
+        <h3>عدد الأعطال</h3>
+        <p>2</p>
+      </div>
+      <div class="card">
+        <h3>أرباح اليوم</h3>
+        <p>ج.م 5,000</p>
+      </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+      <canvas id="productionChart" height="100"></canvas>
+    </div>
+
+    <!-- AI Recommendation -->
+    <div class="ai-box">
+      <h3>توصية من الذكاء الاصطناعي:</h3>
+      <p>ينصح بخفض درجة حرارة التخزين بنسبة 2° لضمان جودة أعلى خلال التوزيع غدًا.</p>
+    </div>
+  </div>
+
+  <script>
+    const ctx = document.getElementById('productionChart').getContext('2d');
+    const productionChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
+        datasets: [{
+          label: 'الإنتاج باللتر',
+          data: [1000, 1200, 1100, 1300, 1250, 1400, 1350],
+          borderColor: '#4F46E5',
+          backgroundColor: 'rgba(79, 70, 229, 0.1)',
+          borderWidth: 3,
+          tension: 0.4,
+          fill: true,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { beginAtZero: true }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>  

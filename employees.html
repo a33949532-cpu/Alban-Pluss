@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الموظفين | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background-color: #F5F7FA; display: flex; }
+    .sidebar { width: 220px; background-color: #fff; min-height: 100vh; padding: 30px 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.05); }
+    .sidebar h2 { font-size: 22px; margin-bottom: 30px; color: #4F46E5; }
+    .sidebar a { display: block; margin-bottom: 20px; color: #1F2937; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .sidebar a:hover { color: #4F46E5; }
+    .main { flex: 1; padding: 30px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .navbar h1 { font-size: 24px; color: #1F2937; }
+    .btn-add { background-color: #4F46E5; color: white; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .btn-add:hover { background-color: #4338CA; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    th, td { padding: 12px; text-align: center; border-bottom: 1px solid #eee; }
+    th { background-color: #4F46E5; color: white; }
+    tr:hover { background-color: #f9fafb; }
+    .ai-section { margin-top: 30px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .ai-section h2 { color: #4F46E5; font-size: 20px; margin-bottom: 10px; }
+    .ai-section p { color: #374151; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="navbar">
+      <h1>إدارة الموظفين</h1>
+      <button class="btn-add" onclick="addEmployee()">➕ إضافة موظف</button>
+    </div>
+
+    <!-- Employees Table -->
+    <table id="employees-table">
+      <thead>
+        <tr>
+          <th>اسم الموظف</th>
+          <th>المسمى الوظيفي</th>
+          <th>القسم</th>
+          <th>تاريخ التعيين</th>
+          <th>الأداء</th>
+          <th>الإجراءات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- سيتم تعبئة البيانات من JavaScript -->
+      </tbody>
+    </table>
+
+    <!-- AI Insights Section -->
+    <div class="ai-section">
+      <h2>🤖 تحليلات الذكاء الاصطناعي</h2>
+      <p>سيتم هنا عرض تقييمات الأداء الشهرية، توقع الاحتياجات التدريبية، واقتراح خطط لتحسين كفاءة الموظفين.</p>
+    </div>
+  </div>
+
+  <script>
+    const tableBody = document.querySelector("#employees-table tbody");
+    let employees = JSON.parse(localStorage.getItem("employees")) || [];
+
+    function renderEmployees() {
+      tableBody.innerHTML = "";
+      employees.forEach((emp, index) => {
+        const row = `<tr>
+          <td>${emp.name}</td>
+          <td>${emp.jobTitle}</td>
+          <td>${emp.department}</td>
+          <td>${emp.hireDate}</td>
+          <td>${emp.performance}</td>
+          <td>
+            <button onclick="updatePerformance(${index})">📊 تحديث الأداء</button>
+            <button onclick="deleteEmployee(${index})">🗑 حذف</button>
+          </td>
+        </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    function addEmployee() {
+      const name = prompt("أدخل اسم الموظف:");
+      const jobTitle = prompt("أدخل المسمى الوظيفي:");
+      const department = prompt("أدخل القسم:");
+      const hireDate = new Date().toLocaleDateString("ar-EG");
+      const performance = "لم يتم التقييم";
+
+      if (name && jobTitle && department) {
+        employees.push({ name, jobTitle, department, hireDate, performance });
+        localStorage.setItem("employees", JSON.stringify(employees));
+        renderEmployees();
+      }
+    }
+
+    function updatePerformance(index) {
+      const newPerf = prompt("أدخل التقييم الجديد:", employees[index].performance);
+      if (newPerf) {
+        employees[index].performance = newPerf;
+        localStorage.setItem("employees", JSON.stringify(employees));
+        renderEmployees();
+      }
+    }
+
+    function deleteEmployee(index) {
+      if (confirm("هل أنت متأكد من الحذف؟")) {
+        employees.splice(index, 1);
+        localStorage.setItem("employees", JSON.stringify(employees));
+        renderEmployees();
+      }
+    }
+
+    renderEmployees();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقارير | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background-color: #F5F7FA; display: flex; }
+    .sidebar { width: 220px; background-color: #fff; min-height: 100vh; padding: 30px 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.05); }
+    .sidebar h2 { font-size: 22px; margin-bottom: 30px; color: #4F46E5; }
+    .sidebar a { display: block; margin-bottom: 20px; color: #1F2937; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .sidebar a:hover { color: #4F46E5; }
+    .main { flex: 1; padding: 30px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .navbar h1 { font-size: 24px; color: #1F2937; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+    .chart-box { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .chart-box h2 { color: #4F46E5; font-size: 18px; margin-bottom: 10px; }
+    .ai-section { margin-top: 30px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .ai-section h2 { color: #4F46E5; font-size: 20px; margin-bottom: 10px; }
+    .ai-section p { color: #374151; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="navbar">
+      <h1>التقارير والتحليلات</h1>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+      <div class="chart-box">
+        <h2>📈 تقرير الإنتاج الشهري</h2>
+        <canvas id="productionChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>📦 تقرير المخزون</h2>
+        <canvas id="inventoryChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>🚚 تقرير التوزيع</h2>
+        <canvas id="distributionChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>🛠 تقرير الصيانة</h2>
+        <canvas id="maintenanceChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h2>👥 تقرير الموظفين</h2>
+        <canvas id="employeesChart"></canvas>
+      </div>
+    </div>
+
+    <!-- AI Insights Section -->
+    <div class="ai-section">
+      <h2>🤖 تحليلات الذكاء الاصطناعي</h2>
+      <p>هنا سيقوم الذكاء الاصطناعي بتحليل البيانات السابقة للتنبؤ بالإنتاج، اكتشاف الأعطال قبل حدوثها، اقتراح تحسينات التوزيع، وتقديم خطط لتطوير أداء الموظفين.</p>
+    </div>
+  </div>
+
+  <script>
+    const chartOptions = {
+      responsive: true,
+      plugins: { legend: { position: 'bottom' } }
+    };
+
+    new Chart(document.getElementById('productionChart'), {
+      type: 'line',
+      data: {
+        labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو'],
+        datasets: [{ label: 'كمية الإنتاج (لتر)', data: [1200, 1500, 1400, 1600, 1700], borderColor: '#4F46E5', fill: false }]
+      },
+      options: chartOptions
+    });
+
+    new Chart(document.getElementById('inventoryChart'), {
+      type: 'bar',
+      data: {
+        labels: ['حليب', 'جبن', 'زبادي', 'زبدة'],
+        datasets: [{ label: 'كمية المخزون', data: [500, 300, 200, 100], backgroundColor: '#4F46E5' }]
+      },
+      options: chartOptions
+    });
+
+    new Chart(document.getElementById('distributionChart'), {
+      type: 'pie',
+      data: {
+        labels: ['القاهرة', 'الإسكندرية', 'الدلتا', 'الصعيد'],
+        datasets: [{ label: 'التوزيع', data: [40, 25, 20, 15], backgroundColor: ['#4F46E5', '#22C55E', '#FACC15', '#EF4444'] }]
+      },
+      options: chartOptions
+    });
+
+    new Chart(document.getElementById('maintenanceChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['معدات صالحة', 'تحتاج صيانة', 'معطلة'],
+        datasets: [{ label: 'حالة المعدات', data: [70, 20, 10], backgroundColor: ['#22C55E', '#FACC15', '#EF4444'] }]
+      },
+      options: chartOptions
+    });
+
+    new Chart(document.getElementById('employeesChart'), {
+      type: 'bar',
+      data: {
+        labels: ['إنتاج', 'جودة', 'مخزون', 'توزيع', 'صيانة'],
+        datasets: [{ label: 'عدد الموظفين', data: [10, 5, 4, 6, 3], backgroundColor: '#4F46E5' }]
+      },
+      options: chartOptions
+    });
+  </script>
+
+</body>
+</html>

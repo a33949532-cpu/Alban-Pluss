@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الجودة | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background-color: #F5F7FA; display: flex; direction: rtl; }
+    .sidebar { width: 220px; background-color: #fff; min-height: 100vh; padding: 30px 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.05); position: fixed; top: 0; right: 0; }
+    .sidebar h2 { font-size: 22px; margin-bottom: 30px; color: #4F46E5; }
+    .sidebar a { display: block; margin-bottom: 20px; color: #1F2937; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .sidebar a:hover { color: #4F46E5; }
+    .main { flex: 1; padding: 30px; margin-right: 220px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .navbar h1 { font-size: 24px; color: #1F2937; }
+    .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    table, th, td { border: 1px solid #ddd; }
+    th, td { padding: 10px; text-align: center; font-size: 14px; }
+    th { background-color: #4F46E5; color: white; }
+    .btn-ai { background-color: #10B981; color: white; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; }
+    .btn-ai:hover { background-color: #059669; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="navbar">
+      <h1>نظام مراقبة الجودة</h1>
+      <button class="btn-ai" onclick="analyzeQuality()">🤖 تحليل بالذكاء الاصطناعي</button>
+    </div>
+
+    <div class="card">
+      <h2>جدول فحص الجودة</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>تاريخ الفحص</th>
+            <th>درجة الجودة</th>
+            <th>الملاحظات</th>
+          </tr>
+        </thead>
+        <tbody id="quality-table">
+          <tr>
+            <td>حليب كامل الدسم</td>
+            <td>2025-08-08</td>
+            <td>98%</td>
+            <td>مطابق للمواصفات</td>
+          </tr>
+          <tr>
+            <td>زبادي طبيعي</td>
+            <td>2025-08-07</td>
+            <td>92%</td>
+            <td>جيد جدًا</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function analyzeQuality() {
+      // هنا في المستقبل هنربطه بنموذج ذكاء اصطناعي حقيقي
+      // دلوقتي مجرد مثال للتجربة
+      alert("📊 جاري تحليل بيانات الجودة بالذكاء الاصطناعي...");
+    }
+  </script>
+
+</body>
+</html>

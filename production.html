@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>الإنتاج | نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background-color: #F5F7FA; display: flex; direction: rtl; }
+    .sidebar { width: 220px; background-color: #fff; min-height: 100vh; padding: 30px 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.05); }
+    .sidebar h2 { font-size: 22px; margin-bottom: 30px; color: #4F46E5; }
+    .sidebar a { display: block; margin-bottom: 20px; color: #1F2937; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .sidebar a:hover { color: #4F46E5; }
+    .main { flex: 1; padding: 30px; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .navbar h1 { font-size: 24px; color: #1F2937; }
+    .btn-add { background-color: #4F46E5; color: white; padding: 10px 20px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; text-decoration: none; }
+    .btn-add:hover { background-color: #4338CA; }
+    table { width: 100%; border-collapse: collapse; background-color: white; border-radius: 15px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    th, td { padding: 12px 15px; text-align: center; border-bottom: 1px solid #ddd; }
+    th { background-color: #4F46E5; color: white; }
+    tr:hover { background-color: #f1f1f1; }
+    .no-data { text-align: center; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>نظام الألبان</h2>
+    <a href="dashboard.html">لوحة التحكم</a>
+    <a href="production.html">الإنتاج</a>
+    <a href="quality.html">الجودة</a>
+    <a href="inventory.html">المخزون</a>
+    <a href="distribution.html">التوزيع</a>
+    <a href="maintenance.html">الصيانة</a>
+    <a href="employees.html">الموظفين</a>
+    <a href="reports.html">التقارير</a>
+    <a href="welcome.html">تسجيل الخروج</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="navbar">
+      <h1>الإنتاج</h1>
+      <a href="add-product.html" class="btn-add">➕ إضافة منتج جديد</a>
+    </div>
+
+    <div id="products-container">
+      <!-- سيتم عرض الجدول هنا -->
+    </div>
+  </div>
+
+  <script>
+    function loadProducts() {
+      const products = JSON.parse(localStorage.getItem("products")) || [];
+      const container = document.getElementById("products-container");
+
+      if (products.length === 0) {
+        container.innerHTML = '<div class="no-data">📭 لا توجد منتجات مضافة بعد</div>';
+        return;
+      }
+
+      let tableHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>اسم المنتج</th>
+              <th>الكمية (لتر)</th>
+              <th>الحالة</th>
+              <th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      products.forEach(product => {
+        tableHTML += `
+          <tr>
+            <td>${product.name}</td>
+            <td>${product.quantity}</td>
+            <td>${product.status}</td>
+            <td>${product.date}</td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `</tbody></table>`;
+      container.innerHTML = tableHTML;
+    }
+
+    loadProducts();
+  </script>
+
+</body>
+</html>

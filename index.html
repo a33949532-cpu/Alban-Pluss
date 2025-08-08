@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام الألبان الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #8e2de2, #4a00e0, #00c6ff);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .welcome-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.1);
+      animation: fadeIn 2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(-100px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      animation: slideIn 2s ease forwards;
+    }
+
+    @keyframes slideIn {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    p {
+      font-size: 1.3em;
+      margin-bottom: 40px;
+      animation: fadeInText 2.5s ease forwards;
+    }
+
+    @keyframes fadeInText {
+      0% {opacity: 0;}
+      100% {opacity: 1;}
+    }
+
+    .btn-start {
+      background: #ffffff;
+      color: #4a00e0;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      animation: pulse 2s infinite;
+      text-decoration: none;
+    }
+
+    .btn-start:hover {
+      background: #10b981;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 10px rgba(255,255,255,0.3); }
+      50% { box-shadow: 0 0 25px rgba(255,255,255,0.7); }
+      100% { box-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+      p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="welcome-container">
+    <h1>نظام مصنع الألبان الذكي</h1>
+    <p>مدعوم بالذكاء الاصطناعي لإدارة الإنتاج والجودة والتوزيع والصيانة</p>
+    <a href="dashboard.html" class="btn-start">ابدأ الآن</a>
+  </div>
+</body>
+</html>
